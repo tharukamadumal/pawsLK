@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pawslk-db
+    environment:
+      POSTGRES_USER: pawslk
+      POSTGRES_PASSWORD: pawslk
+      POSTGRES_DB: pawslk
+    ports: ["5433:5432"]
+    volumes: [pawslk-data:/var/lib/postgresql/data]
+volumes:
+  pawslk-data:

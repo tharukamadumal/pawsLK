@@ -1,0 +1,538 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for care/care.service.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../prettify.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../index.html">All files</a> / <a href="index.html">care</a> care.service.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">98.79% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>82/83</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">92.15% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>47/51</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">95% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>19/20</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">98.52% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>67/68</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">9x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">7x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">12x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { Cron, CronExpression } from '@nestjs/schedule';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Type } from 'class-transformer';
+import { ArrayMaxSize, IsArray, IsDateString, IsIn, IsOptional, IsString, IsUUID, ValidateNested } from 'class-validator';
+import { IsNull, LessThanOrEqual, Repository } from 'typeorm';
+import { BookingsService } from '../bookings/bookings.service';
+import { Booking, CareLog, CareTask, LOG_TYPES, LogType, User } from '../entities';
+import { NotificationsService } from '../notifications/notifications.service';
+&nbsp;
+export class CreateLogDto {
+  @IsIn(LOG_TYPES<span class="branch-1 cbranch-no" title="branch not covered" >) t</span>ype: LogType;
+  @IsOptional() @IsString() text?: string;
+  @IsOptional() @IsString() photoUrl?: string;
+  /** When the care happened; defaults to now. Offline clients send the capture time. */
+  @IsOptional() @IsDateString() occurredAt?: string;
+  /** Client-generated id so retried/offline syncs never duplicate a log. */
+  @IsOptional() @IsString() clientId?: string;
+}
+export class SyncLogsDto {
+  @IsArray() @ArrayMaxSize(200) @ValidateNested({ each: true }) @<span class="fstat-no" title="function not covered" >Type(() =&gt; <span class="cstat-no" title="statement not covered" >C</span>reateLogDto)</span> logs: CreateLogDto[];
+}
+export class CreateTaskDto {
+  @IsIn(LOG_TYPES<span class="branch-1 cbranch-no" title="branch not covered" >) t</span>ype: LogType;
+  @IsString() title: string;
+  @IsDateString() dueAt: string;
+}
+&nbsp;
+/** A task is "missed" once it is this far past due without a matching log. */
+const GRACE_MS = 15 * 60_000;
+&nbsp;
+@Injectable()
+export class CareService {
+  private log = new Logger('Care');
+  private tz: string;
+&nbsp;
+  constructor(
+    @InjectRepository(CareLog) private logs: Repository&lt;CareLog&gt;,
+    @InjectRepository(CareTask) private tasks: Repository&lt;CareTask&gt;,
+    @InjectRepository(Booking) private bookings: Repository&lt;Booking&gt;,
+    private bookingsSvc: BookingsService,
+    private notifications: NotificationsService,
+    config: ConfigService,
+  ) { this.tz = config.get('APP_TIMEZONE') ?? 'Asia/Colombo'; }
+&nbsp;
+  private async providerBooking(user: User, id: string) {
+    const b = await this.bookingsSvc.getFor(user, id);
+    if (b.provider.userId !== user.id) throw new ForbiddenException('Only the provider can write care logs and tasks');
+    return b;
+  }
+&nbsp;
+  async addLog(user: User, bookingId: string, dto: CreateLogDto, notify = true) {
+    const b = await this.providerBooking(user, bookingId);
+    if (b.status !== 'checked_in') throw new ConflictException('Care logs can only be added while the pet is checked in');
+&nbsp;
+    if (dto.clientId) {
+      const dup = await this.logs.findOne({ where: { bookingId, clientId: dto.clientId } });
+      if (dup) return { log: dup, duplicate: true };
+    }
+    const occurredAt = dto.occurredAt ? new Date(dto.occurredAt) : new Date();
+    if (+occurredAt &gt; Date.now() + 5 * 60_000) throw new BadRequestException('occurredAt is in the future');
+&nbsp;
+    const log = await this.logs.save(this.logs.create({
+      bookingId, loggedById: user.id, type: dto.type, text: dto.text ?? '', photoUrl: dto.photoUrl ?? null, occurredAt, clientId: dto.clientId ?? null,
+    }));
+    await this.completeTask(bookingId, log);
+    if (notify) {
+      await this.notifications.notify(b.ownerId, 'care.logged', `${b.pet.name}: ${dto.type}`, dto.text || `${dto.type} logged.`, { data: { bookingId, logId: log.id } });
+    }
+    return { log, duplicate: false };
+  }
+&nbsp;
+  /** Offline-tolerant batch upload: returns a per-entry result so the client can clear its queue. */
+  async syncLogs(user: User, bookingId: string, dto: SyncLogsDto) {
+    const results: { clientId?: string; ok: boolean; duplicate?: boolean; error?: string; id?: string }[] = [];
+    for (const l of dto.logs) {
+      try {
+        const { log, duplicate } = await this.addLog(user, bookingId, l, false);
+        results.push({ clientId: l.clientId, ok: true, duplicate, id: log.id });
+      } catch (e) {
+        results.push({ clientId: l.clientId, ok: false, error: (e as Error).message });
+      }
+    }
+    const created = results.filter((r) =&gt; r.ok &amp;&amp; !r.duplicate).length;
+    if (created) {
+      const b = await this.bookingsSvc.getFor(user, bookingId);
+      await this.notifications.notify(b.ownerId, 'care.logged', `${b.pet.name}: ${created} new update${created &gt; 1 ? <span class="branch-0 cbranch-no" title="branch not covered" >'s' : '</span>'}`, '', { data: { bookingId } });
+    }
+    return { results };
+  }
+&nbsp;
+  private async completeTask(bookingId: string, log: CareLog) {
+    const task = await this.tasks.createQueryBuilder('t')
+      .where('t."bookingId" = :bookingId AND t.type = :type AND t."completedLogId" IS NULL AND t."dueAt" &lt;= :until', {
+        bookingId, type: log.type, until: new Date(+log.occurredAt + 2 * 3600_000),
+      })
+      .orderBy('t."dueAt"', 'ASC').getOne();
+    if (task) await this.tasks.update(task.id, { completedLogId: log.id });
+  }
+&nbsp;
+  async listLogs(user: User, bookingId: string, date?: string) {
+    await this.bookingsSvc.getFor(user, bookingId);
+    const qb = this.logs.createQueryBuilder('l').where('l."bookingId" = :bookingId', { bookingId }).orderBy('l."occurredAt"', 'DESC');
+    if (date) qb.andWhere(`CAST(l."occurredAt" AT TIME ZONE :tz AS date) = :date`, { tz: this.tz, date });
+    return qb.getMany();
+  }
+&nbsp;
+  async createTask(user: User, bookingId: string, dto: CreateTaskDto) {
+    await this.providerBooking(user, bookingId);
+    return this.tasks.save(this.tasks.create({ bookingId, type: dto.type, title: dto.title, dueAt: new Date(dto.dueAt) }));
+  }
+&nbsp;
+  async listTasks(user: User, bookingId: string, date?: string) {
+    await this.bookingsSvc.getFor(user, bookingId);
+    const qb = this.tasks.createQueryBuilder('t').where('t."bookingId" = :bookingId', { bookingId }).orderBy('t."dueAt"', 'ASC');
+    if (date) qb.andWhere(`CAST(t."dueAt" AT TIME ZONE :tz AS date) = :date`, { tz: this.tz, date });
+    const now = Date.now();
+    return (await qb.getMany()).map((t) =&gt; ({ ...t, status: t.completedLogId ? 'done' : +t.dueAt + GRACE_MS &lt; now ? 'missed' : 'pending' }));
+  }
+&nbsp;
+  /** Daily summary for owners: what happened, what was missed. */
+  async summary(user: User, bookingId: string, date?: string) {
+    const day = date ?? <span class="branch-1 cbranch-no" title="branch not covered" >new Date().toLocaleDateString('en-CA', { timeZone: this.tz });</span>
+    const [logs, tasks] = await Promise.all([this.listLogs(user, bookingId, day), this.listTasks(user, bookingId, day)]);
+    const counts = Object.fromEntries(LOG_TYPES.map((t) =&gt; [t, logs.filter((l) =&gt; l.type === t).length]));
+    return {
+      date: day, totalUpdates: logs.length, counts, photos: logs.filter((l) =&gt; l.photoUrl).map((l) =&gt; l.photoUrl),
+      tasks: { done: tasks.filter((t) =&gt; t.status === 'done').length, pending: tasks.filter((t) =&gt; t.status === 'pending').length, missed: tasks.filter((t) =&gt; t.status === 'missed') },
+      timeline: logs.slice().reverse(),
+    };
+  }
+&nbsp;
+  /** Missed-task alerts: notify provider and owner once per overdue task. */
+  @Cron(CronExpression.EVERY_MINUTE)
+  async alertMissedTasks() {
+    const overdue = await this.tasks.find({
+      where: { completedLogId: IsNull(), alertedAt: IsNull(), dueAt: LessThanOrEqual(new Date(Date.now() - GRACE_MS)) },
+      relations: { booking: { provider: true, pet: true } }, take: 200,
+    });
+    for (const t of overdue) {
+      const claimed = await this.tasks.update({ id: t.id, alertedAt: IsNull() }, { alertedAt: new Date() });
+      if (!claimed.affected || t.booking.status !== 'checked_in') continue;
+      const data = { bookingId: t.bookingId, taskId: t.id };
+      const body = `${t.title} for ${t.booking.pet.name} was due and hasn't been logged.`;
+      await this.notifications.notify(t.booking.provider.userId, 'task.missed', 'Missed task', body, { data, urgent: true });
+      await this.notifications.notify(t.booking.ownerId, 'task.missed', 'Missed task alert', body, { data, urgent: true });
+      this.log.warn(`Missed task ${t.id} (${t.title})`);
+    }
+  }
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-10-30T06:41:32.746Z
+            </div>
+        <script src="../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../sorter.js"></script>
+        <script src="../block-navigation.js"></script>
+    </body>
+</html>
+    

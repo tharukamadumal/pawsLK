@@ -1,0 +1,310 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for app/trainer/profile/page.tsx</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../../prettify.css" />
+    <link rel="stylesheet" href="../../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../../index.html">All files</a> / <a href="index.html">app/trainer/profile</a> page.tsx</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>31/31</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">90% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>18/20</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>9/9</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>19/19</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">52x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">260x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">34x</span>
+<span class="cline-any cline-yes">34x</span>
+<span class="cline-any cline-yes">34x</span>
+<span class="cline-any cline-yes">34x</span>
+<span class="cline-any cline-yes">34x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">34x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">30x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">34x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">"use client";
+import { useEffect, useState } from "react";
+import ListingDetailsFields from "@/components/ListingDetailsFields";
+import { Button, Card, Field, PageTitle, inputCls } from "@/components/ui";
+import { api } from "@/lib/api";
+import { TRAINING_MODES, TRAINING_SPECIALTIES, Trainer } from "@/lib/data";
+import { Details, detailsBody, detailsFrom, hasBadHours } from "@/lib/listing";
+import { useApi } from "@/lib/useApi";
+&nbsp;
+const csv = (s: string) =&gt; s.split(",").map((x) =&gt; x.trim()).filter(Boolean);
+&nbsp;
+function Checks({ name, options, selected }: { name: string; options: string[]; selected: string[] }) {
+  return (
+    &lt;div className="flex flex-wrap gap-x-4 gap-y-1"&gt;
+      {options.map((o) =&gt; (
+        &lt;label key={o} className="flex items-center gap-1.5 text-sm"&gt;&lt;input type="checkbox" name={name} value={o} defaultChecked={selected.includes(o)} /&gt;{o}&lt;/label&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+&nbsp;
+export default function TrainerProfile() {
+  const { data: t, reload } = useApi&lt;Trainer&gt;("/trainer/me");
+  const [saved, setSaved] = useState("");
+  const [error, setError] = useState("");
+  const [details, setDetails] = useState&lt;Details&gt;();
+  useEffect(() =&gt; { if (t) setDetails((d) =&gt; d ?? detailsFrom(t)); }, [t]);
+&nbsp;
+  const save = async (e: React.FormEvent&lt;HTMLFormElement&gt;) =&gt; {
+    e.preventDefault();
+    if (details &amp;&amp; hasBadHours(details.openingHours)) { setError("Fix the opening hours first."); setSaved(""); return; }
+    const f = new FormData(e.currentTarget);
+    const v = (k: string) =&gt; String(f.get(k) ?? <span class="branch-1 cbranch-no" title="branch not covered" >"")</span>.trim();
+    try {
+      await api("/trainer/me", { method: "PUT", body: {
+        name: v("name"), kind: v("kind"), city: v("city"), about: v("about"), ...(details ? detailsBody(details) : <span class="branch-1 cbranch-no" title="branch not covered" >{}),</span>
+        specialties: f.getAll("specialties").map(String), modes: f.getAll("modes").map(String), species: csv(v("species")), languages: csv(v("languages")),
+        experienceYears: Number(v("experienceYears")), certifications: v("certifications"), pricePerSession: Number(v("pricePerSession")), sessionMinutes: Number(v("sessionMinutes")),
+      } });
+      setSaved("Saved ✓"); setError(""); reload();
+    } catch (err) { setError((err as Error).message); setSaved(""); }
+  };
+&nbsp;
+  return (
+    &lt;&gt;
+      &lt;PageTitle title="Training profile" sub="What pet owners see when they search for trainers." /&gt;
+      {!t ? &lt;p className="text-sm text-gray-500"&gt;Loading…&lt;/p&gt; : (
+        &lt;Card&gt;
+          &lt;form className="grid gap-3 sm:grid-cols-2" onSubmit={save}&gt;
+            &lt;Field label="Name"&gt;&lt;input name="name" required defaultValue={t.name} className={inputCls} /&gt;&lt;/Field&gt;
+            &lt;Field label="Type"&gt;
+              &lt;select name="kind" defaultValue={t.kind} className={inputCls}&gt;&lt;option value="individual"&gt;Individual trainer&lt;/option&gt;&lt;option value="company"&gt;Training company / centre&lt;/option&gt;&lt;/select&gt;
+            &lt;/Field&gt;
+            &lt;Field label="City"&gt;&lt;input name="city" defaultValue={t.city} className={inputCls} /&gt;&lt;/Field&gt;
+            &lt;div className="sm:col-span-2"&gt;&lt;Field label="About"&gt;&lt;textarea name="about" rows={3} defaultValue={t.about} className={inputCls} /&gt;&lt;/Field&gt;&lt;/div&gt;
+            &lt;fieldset className="sm:col-span-2"&gt;&lt;legend className="mb-1 text-sm font-medium text-gray-700"&gt;Programmes&lt;/legend&gt;&lt;Checks name="specialties" options={[...new Set([...TRAINING_SPECIALTIES, ...t.specialties])]} selected={t.specialties} /&gt;&lt;/fieldset&gt;
+            &lt;fieldset className="sm:col-span-2"&gt;&lt;legend className="mb-1 text-sm font-medium text-gray-700"&gt;Session types&lt;/legend&gt;&lt;Checks name="modes" options={TRAINING_MODES} selected={t.modes} /&gt;&lt;/fieldset&gt;
+            &lt;Field label="Pets trained (comma separated)"&gt;&lt;input name="species" defaultValue={t.species.join(", ")} className={inputCls} placeholder="Dogs, Cats" /&gt;&lt;/Field&gt;
+            &lt;Field label="Languages (comma separated)"&gt;&lt;input name="languages" defaultValue={t.languages.join(", ")} className={inputCls} /&gt;&lt;/Field&gt;
+            &lt;Field label="Years of experience"&gt;&lt;input name="experienceYears" type="number" min={0} max={80} defaultValue={t.experienceYears} className={inputCls} /&gt;&lt;/Field&gt;
+            &lt;Field label="Certifications"&gt;&lt;input name="certifications" defaultValue={t.certifications} className={inputCls} /&gt;&lt;/Field&gt;
+            &lt;Field label="Price per session (LKR)"&gt;&lt;input name="pricePerSession" type="number" min={0} defaultValue={t.pricePerSession} className={inputCls} /&gt;&lt;/Field&gt;
+            &lt;Field label="Session length (minutes)"&gt;&lt;input name="sessionMinutes" type="number" min={15} max={480} defaultValue={t.sessionMinutes} className={inputCls} /&gt;&lt;/Field&gt;
+            {details &amp;&amp; &lt;div className="sm:col-span-2"&gt;&lt;ListingDetailsFields value={details} onChange={setDetails} name={t.name} /&gt;&lt;/div&gt;}
+            &lt;div className="sm:col-span-2"&gt;
+              &lt;Button&gt;Save profile&lt;/Button&gt;
+              {saved &amp;&amp; &lt;span className="ml-2 text-sm text-emerald-700"&gt;{saved}&lt;/span&gt;}
+              {error &amp;&amp; &lt;p role="alert" className="mt-2 text-sm text-red-600"&gt;{error}&lt;/p&gt;}
+            &lt;/div&gt;
+          &lt;/form&gt;
+        &lt;/Card&gt;
+      )}
+    &lt;/&gt;
+  );
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-10-30T07:47:20.108Z
+            </div>
+        <script src="../../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../../sorter.js"></script>
+        <script src="../../../block-navigation.js"></script>
+    </body>
+</html>
+    
