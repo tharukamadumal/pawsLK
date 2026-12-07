@@ -44,7 +44,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       aria-label={label}
       title={label}
       aria-pressed={isDark}
-      className={`group relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white/90 text-navy shadow-2xs ring-1 ring-inset ring-white/80 backdrop-blur transition duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-500/40 hover:bg-brand-50/70 hover:text-brand-700 hover:shadow-pop active:translate-y-0 active:scale-95 ${className}`}
+      className={`group relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-surface/90 text-navy shadow-2xs ring-1 ring-inset ring-surface/80 backdrop-blur transition duration-200 ease-out hover:-translate-y-0.5 hover:border-brand-500/40 hover:bg-brand-50/70 hover:text-brand-700 hover:shadow-pop active:translate-y-0 active:scale-95 ${className}`}
     >
       {isDark ? (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-amber-400 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true">

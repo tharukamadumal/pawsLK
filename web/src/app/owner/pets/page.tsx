@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { useToast } from "@/components/Toast";
 import { Badge, Button, Card, Field, PageTitle, inputCls } from "@/components/ui";
 import { ApiError, api, assetUrl, upload } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -8,6 +9,7 @@ import { useApi } from "@/lib/useApi";
 
 export default function Pets() {
   const { readOnly } = useAuth();
+  const toast = useToast();
   const { data: pets = [], reload, loading } = useApi<Pet[]>("/pets");
   const [adding, setAdding] = useState(false);
   const [preview, setPreview] = useState<string>();
@@ -41,6 +43,7 @@ export default function Pets() {
       } });
       pickPhoto(undefined); setSpecies(""); setBreedChoice(""); setAdding(false);
       reload();
+      toast("Pet added");
     } catch (err) {
       setError(err instanceof ApiError ? err.message : "Could not save the pet.");
     } finally {

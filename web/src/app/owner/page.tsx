@@ -36,10 +36,10 @@ export default function OwnerHome() {
         <Button href="/providers">Find care</Button>
       </div>
 
-      <h2 className="mb-3 text-lg font-extrabold tracking-tight text-navy">Our services</h2>
+      <h2 className="mb-3 text-lg font-bold tracking-tight text-navy">Our services</h2>
       <div className="mb-8"><ServiceTiles /></div>
 
-      <h2 className="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-tight text-navy">📡 Pet status</h2>
+      <h2 className="mb-3 flex items-center gap-2 text-lg font-bold tracking-tight text-navy">📡 Pet status</h2>
       <div className="mb-8 space-y-3.5">
         {tracked.map((b) => <LiveStatus key={b.id} b={b} />)}
         {!loading && !tracked.length && (
@@ -51,7 +51,7 @@ export default function OwnerHome() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
-          <h3 className="mb-3.5 font-extrabold tracking-tight text-navy">Upcoming & recent bookings</h3>
+          <h3 className="mb-3.5 font-bold tracking-tight text-navy">Upcoming & recent bookings</h3>
           {!loading && !bookings.length && <p className="text-sm text-slate-500">No bookings yet. <Link href="/providers" className="font-semibold text-brand-700 underline">Find care</Link></p>}
           <ul className="space-y-2.5">
             {bookings.slice(0, 3).map((b) => (
@@ -65,7 +65,7 @@ export default function OwnerHome() {
           </ul>
         </Card>
         <Card>
-          <h3 className="mb-3.5 font-extrabold tracking-tight text-navy">My pets</h3>
+          <h3 className="mb-3.5 font-bold tracking-tight text-navy">My pets</h3>
           {!pets.length && <p className="text-sm text-slate-500">No pets yet. <Link href="/owner/pets" className="font-semibold text-brand-700 underline">Add one</Link></p>}
           <ul className="space-y-3">
             {pets.map((p) => (
@@ -78,7 +78,7 @@ export default function OwnerHome() {
         </Card>
         <Card className="md:col-span-2">
           <div className="mb-3.5 flex items-center justify-between">
-            <h3 className="font-extrabold tracking-tight text-navy">🎓 Training status</h3>
+            <h3 className="font-bold tracking-tight text-navy">🎓 Training status</h3>
             <Link href="/owner/training" className="text-sm font-semibold text-brand-700 hover:underline">All training →</Link>
           </div>
           {!activeTraining.length && <p className="text-sm text-slate-500">No active training. <Link href="/trainers" className="font-semibold text-brand-700 underline">Find a trainer</Link></p>}
@@ -92,7 +92,7 @@ export default function OwnerHome() {
           </ul>
         </Card>
         <Card className="flex flex-wrap items-center justify-between gap-3 md:col-span-2">
-          <div><h3 className="font-extrabold tracking-tight text-navy">📱 Get the mobile app</h3><p className="text-sm text-slate-500">Track your pet on the go.</p></div>
+          <div><h3 className="font-bold tracking-tight text-navy">📱 Get the mobile app</h3><p className="text-sm text-slate-500">Track your pet on the go.</p></div>
           <AppDownloads />
         </Card>
       </div>

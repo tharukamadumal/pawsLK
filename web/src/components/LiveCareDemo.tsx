@@ -33,23 +33,23 @@ export function LiveCareDemo() {
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="mx-auto w-80 rounded-[2.6rem] border-[6px] border-slate-900 bg-white p-5 shadow-2xl ring-1 ring-slate-900/10"
+      className="mx-auto w-80 rounded-[2.6rem] border-[6px] border-slate-900 bg-surface p-5 shadow-2xl ring-1 ring-slate-900/10"
     >
       <div className="mx-auto mb-3 h-1.5 w-16 rounded-full bg-slate-900/15" />
       <div className="mb-3.5 flex items-center justify-between gap-2 rounded-2xl bg-slate-50 p-2.5 ring-1 ring-slate-200/70">
         <div className="flex items-center gap-2.5">
-          <PetPhoto src="dog" emoji="🐕" bg="#ffe9d6" alt="Bruno" className="h-10 w-10 rounded-full ring-2 ring-white" />
+          <PetPhoto src="dog" emoji="🐕" bg="#ffe9d6" alt="Bruno" className="h-10 w-10 rounded-full ring-2 ring-surface" />
           <div>
             <p className="text-sm font-bold text-navy">Bruno</p>
-            <p className="text-[11px] font-semibold text-emerald-600">● Live at Happy Tails</p>
+            <p className="text-xs font-semibold text-emerald-600">● Live at Happy Tails</p>
           </div>
         </div>
-        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">{current.badge}</span>
+        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">{current.badge}</span>
       </div>
 
       {/* Dynamic active snapshot card */}
       <div className="mb-3.5 rounded-2xl bg-navy-gradient p-3 text-white shadow-sm">
-        <div className="flex items-center justify-between text-[11px] text-white/80">
+        <div className="flex items-center justify-between text-xs text-white/80">
           <span>{current.icon} Active update · {current.time}</span>
           <span>Day progress {current.progress}%</span>
         </div>
@@ -72,7 +72,7 @@ export function LiveCareDemo() {
                   : "border-brand-500/10 bg-brand-50/50 opacity-75 hover:opacity-100"
               }`}
             >
-              <span className={`absolute -left-[27px] top-2.5 grid h-5 w-5 place-items-center rounded-full text-[11px] shadow-2xs ring-2 transition ${isCurrent ? "bg-brand-600 text-white ring-brand-200" : "bg-white ring-brand-100"}`}>
+              <span className={`absolute -left-[27px] top-2.5 grid h-5 w-5 place-items-center rounded-full text-xs shadow-2xs ring-2 transition ${isCurrent ? "bg-brand-600 text-white ring-brand-200" : "bg-surface ring-brand-100"}`}>
                 {item.icon}
               </span>
               <span className="font-medium text-slate-400">{item.time}</span><br />
@@ -81,7 +81,7 @@ export function LiveCareDemo() {
           );
         })}
       </ul>
-      <div className="mt-3.5 rounded-xl border border-rose-200/80 bg-rose-50 px-3 py-2 text-[11px] font-medium text-rose-700">⚠️ Evening medication is due</div>
+      <div className="mt-3.5 rounded-xl border border-rose-200/80 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">⚠️ Evening medication is due</div>
     </div>
   );
 }
@@ -111,10 +111,10 @@ export function HowItWorksSteps() {
               key={title}
               onMouseEnter={() => setActive(n)}
               onClick={() => setActive(n)}
-              className={`group relative cursor-pointer rounded-2xl border p-6 text-center shadow-soft ring-1 ring-inset ring-white transition-all duration-300 ${
+              className={`group relative cursor-pointer rounded-2xl border p-6 text-center shadow-soft ring-1 ring-inset ring-surface transition-all duration-300 ${
                 isCurrent
-                  ? "-translate-y-1.5 border-brand-500/40 bg-white shadow-pop ring-2 ring-brand-500/20"
-                  : "border-slate-200/80 bg-white/90 hover:-translate-y-1"
+                  ? "-translate-y-1.5 border-brand-500/40 bg-surface shadow-pop ring-2 ring-brand-500/20"
+                  : "border-slate-200/80 bg-surface/90 hover:-translate-y-1"
               }`}
             >
               <div className={`mx-auto grid h-16 w-16 place-items-center rounded-2xl text-3xl shadow-2xs ring-1 transition-transform duration-300 ${isCurrent ? "scale-110 bg-brand-100/80 ring-brand-500/20" : "bg-brand-50 ring-brand-500/10 group-hover:scale-110"}`}>
@@ -123,7 +123,7 @@ export function HowItWorksSteps() {
               <span className={`absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full text-xs font-bold text-white shadow-2xs transition-colors ${isCurrent ? "bg-brand-600" : "bg-accent-500"}`}>
                 {n + 1}
               </span>
-              <h3 className="mt-4 font-extrabold text-navy">{title}</h3>
+              <h3 className="mt-4 font-bold text-navy">{title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{desc}</p>
             </div>
           );

@@ -118,7 +118,7 @@ export default function Admin() {
       <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Listing type">
         {CATEGORIES.map(([key, label]) => (
           <button key={key} onClick={() => setCategory(key)} aria-pressed={category === key}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${category === key ? "bg-brand-gradient text-white shadow" : "bg-white text-gray-600 hover:bg-brand-50"}`}>
+            className={`rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${category === key ? "bg-brand-gradient text-white shadow" : "bg-surface text-gray-600 hover:bg-brand-50"}`}>
             {label} ({count(key)})
           </button>
         ))}

@@ -16,3 +16,12 @@ export function localDay(d = new Date()) {
   const p = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
+
+/** How many of the YYYY-MM-DD `dates` fall on each of the `days` days starting at `start`. */
+export function countByDay(dates: string[], start = new Date(), days = 7) {
+  return Array.from({ length: days }, (_, i) => {
+    const d = new Date(start); d.setDate(d.getDate() + i);
+    const key = localDay(d);
+    return dates.filter((x) => x.slice(0, 10) === key).length;
+  });
+}

@@ -10,7 +10,7 @@ describe("ProviderCard", () => {
     expect(screen.getByText("Boarding · Colombo")).toBeInTheDocument();
     expect(screen.getByText("Dogs")).toBeInTheDocument();
     expect(screen.getByText("LKR 3,500")).toBeInTheDocument();
-    expect(screen.getByText("✓ Verified")).toBeInTheDocument();
+    expect(screen.getByText("Verified")).toBeInTheDocument();
   });
   it("shows the social profile icons without breaking the link to the page", () => {
     render(<ProviderCard p={provider({ socialLinks: { facebook: 'https://facebook.com/x', instagram: 'https://instagram.com/x' } }) as any} />);

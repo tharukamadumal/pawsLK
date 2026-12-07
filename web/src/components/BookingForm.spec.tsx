@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { authState, calls, fail, pet, provider, routeFetch } from "@/test/helpers";
 import { auth, fetchMock, setup, teardown } from "@/test/page";
 import BookingForm from "./BookingForm";
+import { ToastProvider } from "./Toast";
 
 vi.mock("@/lib/auth", () => ({ useAuth: () => auth.current }));
 beforeEach(setup); afterEach(teardown);
@@ -67,5 +68,36 @@ describe("BookingForm", () => {
     await userEvent.click(screen.getByRole("button", { name: "Send request" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("No availability");
     await waitFor(() => expect(screen.queryByText("Request sent!")).not.toBeInTheDocument());
+  });
+});
+
+describe("BookingForm validation, progress and toast", () => {
+  it("shows progress as the form fills in", async () => {
+    auth.current = authState("owner");
+    routeFetch(fetchMock, { "/pets": [pet()] });
+    render(<BookingForm p={p} />);
+    await fillForm();
+    const steps = screen.getByRole("list", { name: "Booking progress" });
+    expect(steps.querySelectorAll("li svg")).toHaveLength(3);
+  });
+  it("blocks an end date before the start date", async () => {
+    auth.current = authState("owner");
+    routeFetch(fetchMock, { "/pets": [pet()] });
+    render(<BookingForm p={p} />);
+    await screen.findByRole("option", { name: /Bruno/ });
+    await userEvent.type(screen.getByLabelText("From", { exact: true }), "2026-12-05");
+    await userEvent.type(screen.getByLabelText("To", { exact: true }), "2026-12-01");
+    await userEvent.click(screen.getByLabelText(/accept the Terms/));
+    expect(screen.getByRole("alert")).toHaveTextContent(/end date can't be before/);
+    expect(screen.getByRole("button", { name: "Send request" })).toBeDisabled();
+    expect(screen.queryByText(/Estimated total/)).not.toBeInTheDocument();
+  });
+  it("confirms a sent request with a toast", async () => {
+    auth.current = authState("owner");
+    routeFetch(fetchMock, { "/pets": [pet()], "POST /bookings": { id: "b1" } });
+    render(<ToastProvider><BookingForm p={p} /></ToastProvider>);
+    await fillForm();
+    await userEvent.click(screen.getByRole("button", { name: "Send request" }));
+    expect(await screen.findByText("Booking request sent")).toBeInTheDocument();
   });
 });

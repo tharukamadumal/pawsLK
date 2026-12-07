@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import BookingPicker from "@/components/BookingPicker";
-import { Card, PageTitle, inputCls } from "@/components/ui";
+import { useToast } from "@/components/Toast";
+import { Button, Card, PageTitle, inputCls } from "@/components/ui";
 import { api, assetUrl, upload } from "@/lib/api";
 import { Booking, CareLog, CareTask, LogType, logIcon } from "@/lib/data";
 import { fmtTime } from "@/lib/format";
@@ -22,6 +23,7 @@ export default function CareLogPage() {
   const [photo, setPhoto] = useState<File>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const toast = useToast();
 
   const add = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,6 +33,7 @@ export default function CareLogPage() {
       await api(`/bookings/${id}/logs`, { method: "POST", body: { type, text: text || undefined, photoUrl, clientId: crypto.randomUUID() } });
       setText(""); setPhoto(undefined);
       reload(); reloadTasks();
+      toast("Update saved and owner notified");
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -61,7 +64,7 @@ export default function CareLogPage() {
                   📷 {photo ? "Photo attached" : "Add photo"}
                   <input type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => setPhoto(e.target.files?.[0])} />
                 </label>
-                <button disabled={busy} className="flex-1 rounded-xl bg-brand-600 py-3 text-sm font-semibold text-white disabled:opacity-40">{busy ? "Saving…" : "Save & notify owner"}</button>
+                <Button type="submit" loading={busy} className="flex-1 !py-3">{busy ? "Saving…" : "Save & notify owner"}</Button>
               </div>
               {error && <p role="alert" className="text-center text-sm text-red-600">{error}</p>}
             </form>
@@ -72,7 +75,7 @@ export default function CareLogPage() {
               <h2 className="mb-2 font-semibold">Scheduled tasks</h2>
               <ul className="mb-4 space-y-2">
                 {tasks.map((t) => (
-                  <li key={t.id} className="flex gap-3 rounded-xl bg-white p-3 text-sm shadow-sm">
+                  <li key={t.id} className="flex gap-3 rounded-xl bg-surface p-3 text-sm shadow-sm">
                     <span className="text-xl">{logIcon[t.type]}</span>
                     <span className="flex-1">{t.title}</span>
                     <span className={t.status === "missed" ? "text-red-600" : t.status === "done" ? "text-emerald-600" : "text-gray-400"}>{t.status === "done" ? "✓ done" : `${t.status} · ${fmtTime(t.dueAt)}`}</span>
@@ -86,7 +89,7 @@ export default function CareLogPage() {
           <ul className="space-y-2">
             {!log.length && <li className="text-sm text-gray-500">Nothing logged yet.</li>}
             {log.map((l) => (
-              <li key={l.id} className="flex gap-3 rounded-xl bg-white p-3 text-sm shadow-sm">
+              <li key={l.id} className="flex gap-3 rounded-xl bg-surface p-3 text-sm shadow-sm">
                 <span className="text-xl">{logIcon[l.type]}</span>
                 <span className="flex-1">{l.text || `${l.type} logged.`}{/* eslint-disable-next-line @next/next/no-img-element */}{l.photoUrl && <img src={assetUrl(l.photoUrl)} alt="" className="mt-2 h-20 rounded-lg" />}</span>
                 <span className="text-gray-400">{fmtTime(l.occurredAt)}</span>

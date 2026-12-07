@@ -47,7 +47,7 @@ export default function Login() {
           <div role="tablist" aria-label="Login mode" className="my-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {modes.map((m) => (
               <button key={m.id} role="tab" aria-selected={mode === m.id} onClick={() => { setMode(m.id); setError(""); }}
-                className={`rounded-xl border px-3 py-2.5 text-xs font-semibold tracking-tight transition duration-200 ease-out ${mode === m.id ? "border-brand-500 bg-brand-50 text-brand-700 shadow-2xs ring-2 ring-brand-500/15" : "border-slate-200/90 bg-white/80 text-slate-600 hover:border-slate-300 hover:bg-slate-50"}`}>
+                className={`rounded-xl border px-3 py-2.5 text-xs font-semibold tracking-tight transition duration-200 ease-out ${mode === m.id ? "border-brand-500 bg-brand-50 text-brand-700 shadow-2xs ring-2 ring-brand-500/15" : "border-slate-200/90 bg-surface/80 text-slate-600 hover:border-slate-300 hover:bg-slate-50"}`}>
                 <span className="mr-1.5 text-sm">{m.icon}</span>{m.label}
               </button>
             ))}

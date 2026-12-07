@@ -1,4 +1,5 @@
 "use client";
+import { PageSkeleton } from "@/components/feedback";
 import { useEffect, useMemo, useState } from "react";
 import { Button, Card, Field, PageTitle, inputCls } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -36,7 +37,7 @@ export default function Listing() {
   return (
     <>
       <PageTitle title="Listing & availability" sub="What owners see when they search." />
-      {!p ? <p className="text-sm text-gray-500">Loading…</p> : (
+      {!p ? <PageSkeleton /> : (
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
             <form className="space-y-3" onSubmit={save}>

@@ -1,4 +1,5 @@
 "use client";
+import { PageSkeleton } from "@/components/feedback";
 import { useEffect, useState } from "react";
 import ListingDetailsFields from "@/components/ListingDetailsFields";
 import { Button, Card, Field, PageTitle, inputCls } from "@/components/ui";
@@ -44,7 +45,7 @@ export default function TrainerProfile() {
   return (
     <>
       <PageTitle title="Training profile" sub="What pet owners see when they search for trainers." />
-      {!t ? <p className="text-sm text-gray-500">Loading…</p> : (
+      {!t ? <PageSkeleton /> : (
         <Card>
           <form className="grid gap-3 sm:grid-cols-2" onSubmit={save}>
             <Field label="Name"><input name="name" required defaultValue={t.name} className={inputCls} /></Field>

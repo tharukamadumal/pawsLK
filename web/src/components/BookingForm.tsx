@@ -4,10 +4,13 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { Pet, Provider, money } from "@/lib/data";
 import { useApi } from "@/lib/useApi";
-import { Button, Card, Field, inputCls } from "./ui";
+import { CircleCheck } from "lucide-react";
+import { useToast } from "./Toast";
+import { Button, Card, Field, Stepper, inputCls } from "./ui";
 
 export default function BookingForm({ p }: { p: Provider }) {
   const { user, readOnly } = useAuth();
+  const toast = useToast();
   const isOwner = user?.role === "owner";
   const { data: pets = [] } = useApi<Pet[]>(isOwner ? "/pets" : null);
   const [from, setFrom] = useState("");
@@ -19,7 +22,8 @@ export default function BookingForm({ p }: { p: Provider }) {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const nights = from && to ? Math.max(1, Math.round((+new Date(to) - +new Date(from)) / 864e5)) : 0;
+  const badRange = !!from && !!to && to < from;
+  const nights = from && to && !badRange ? Math.max(1, Math.round((+new Date(to) - +new Date(from)) / 864e5)) : 0;
 
   if (!isOwner) {
     return (
@@ -34,7 +38,7 @@ export default function BookingForm({ p }: { p: Provider }) {
   if (sent) {
     return (
       <Card className="text-center">
-        <div className="text-4xl">✅</div>
+        <CircleCheck className="mx-auto h-10 w-10 text-emerald-600" aria-hidden="true" />
         <h3 className="mt-2 font-semibold">Request sent!</h3>
         <p className="mt-1 text-sm text-gray-500">{p.name} will confirm shortly. You&apos;ll be notified.</p>
         <Button href="/owner/bookings" className="mt-4">View my bookings</Button>
@@ -48,6 +52,7 @@ export default function BookingForm({ p }: { p: Provider }) {
     try {
       await api("/bookings", { method: "POST", body: { providerId: p.id, petId: petId || pets[0]?.id, service, from, to, notes: notes || undefined, consent } });
       setSent(true);
+      toast("Booking request sent");
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -59,10 +64,12 @@ export default function BookingForm({ p }: { p: Provider }) {
     <Card>
       <form className="space-y-3" onSubmit={submit}>
         <h3 className="font-semibold">Request a booking</h3>
+        <Stepper label="Booking progress" steps={[{ label: "Dates", done: !!from && !!to && !badRange }, { label: "Pet", done: pets.length > 0 }, { label: "Consent", done: consent }]} />
         <div className="grid grid-cols-2 gap-2">
           <Field label="From"><input required type="date" value={from} onChange={(e) => setFrom(e.target.value)} className={inputCls} /></Field>
           <Field label="To"><input required type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} className={inputCls} /></Field>
         </div>
+        {badRange && <p role="alert" className="text-sm text-rose-600">The end date can&apos;t be before the start date.</p>}
         <Field label="Pet">
           {pets.length ? (
             <select value={petId || pets[0].id} onChange={(e) => setPetId(e.target.value)} className={inputCls}>{pets.map((x) => <option key={x.id} value={x.id}>{x.emoji} {x.name}</option>)}</select>
@@ -78,7 +85,7 @@ export default function BookingForm({ p }: { p: Provider }) {
         </label>
         {nights > 0 && <p className="text-sm">Estimated total: <b>{money(nights * p.price)}</b> <span className="text-gray-500">({nights} nights, pay at check-in)</span></p>}
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-        <button disabled={!consent || !pets.length || busy} className="w-full rounded-xl bg-brand-600 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-40">{busy ? "Sending…" : "Send request"}</button>
+        <Button type="submit" loading={busy} disabled={!consent || !pets.length || badRange} className="w-full">{busy ? "Sending…" : "Send request"}</Button>
       </form>
     </Card>
   );

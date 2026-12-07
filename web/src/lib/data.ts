@@ -767,3 +767,5 @@ export type Place = ListingDetails & {
 export const placeKindLabel: Record<PlaceKind, string> = { clinic: "Animal clinic", shop: "Pet shop" };
 export const offeringsLabel: Record<PlaceKind, string> = { clinic: "Services", shop: "Items" };
 export const MAX_PHOTOS = 6;
+
+export type AppNotification = { id: string; type: string; title: string; body: string; readAt: string | null; createdAt: string };

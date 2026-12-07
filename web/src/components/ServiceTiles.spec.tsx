@@ -7,10 +7,10 @@ describe("ServiceTiles", () => {
     expect(screen.getAllByRole("link").map((a) => a.getAttribute("aria-label"))).toEqual(["Pet Boarding", "Pet Daycare", "Pet Training", "Animal Clinic", "Pet Shops"]);
     expect(screen.getByRole("link", { name: "Pet Shops" })).toHaveAttribute("href", "/places?kind=shop");
   });
-  it("draws the boarding icon from an image and the others as emoji", () => {
+  it("draws every service with a line icon instead of emoji or images", () => {
     const { container } = render(<ServiceTiles />);
-    expect(container.querySelectorAll("img")).toHaveLength(1);
-    expect(container.querySelector("img")).toHaveAttribute("src", "/icons/boarding.svg");
+    expect(container.querySelectorAll("img")).toHaveLength(0);
+    expect(container.querySelectorAll("svg[aria-hidden='true']").length).toBeGreaterThanOrEqual(5);
   });
   it("hides descriptions in compact mode", () => {
     const { rerender } = render(<ServiceTiles />);

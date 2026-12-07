@@ -1,4 +1,5 @@
 "use client";
+import { PageSkeleton } from "@/components/feedback";
 import { use, useState } from "react";
 import { Badge, Button, Card, Field, PageTitle, inputCls, statusTone } from "@/components/ui";
 import { api, assetUrl } from "@/lib/api";
@@ -19,7 +20,7 @@ export default function BookingDetail({ params }: { params: Promise<{ id: string
   const [msg, setMsg] = useState("");
 
   if (error) return <p className="text-sm text-gray-500">Booking not found.</p>;
-  if (!b) return <p className="text-sm text-gray-500">Loading…</p>;
+  if (!b) return <PageSkeleton />;
 
   const stage = flow.indexOf(b.status as (typeof flow)[number]);
   const act = async (fn: () => Promise<unknown>, ok: string) => {
@@ -66,7 +67,7 @@ export default function BookingDetail({ params }: { params: Promise<{ id: string
               <ul className="space-y-4 border-l-2 border-brand-100 pl-5">
                 {sum?.timeline.map((l) => (
                   <li key={l.id} className="relative">
-                    <span className="absolute -left-[31px] grid h-6 w-6 place-items-center rounded-full bg-white text-sm ring-2 ring-brand-100">{logIcon[l.type]}</span>
+                    <span className="absolute -left-[31px] grid h-6 w-6 place-items-center rounded-full bg-surface text-sm ring-2 ring-brand-100">{logIcon[l.type]}</span>
                     <p className="text-xs text-gray-400">{fmtTime(l.occurredAt)} · {l.type}</p>
                     <p className="text-sm">{l.text || `${l.type} logged.`}</p>
                     {/* eslint-disable-next-line @next/next/no-img-element */}

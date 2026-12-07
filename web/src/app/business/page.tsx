@@ -1,4 +1,5 @@
 "use client";
+import { PageSkeleton } from "@/components/feedback";
 import { Button, PageTitle } from "@/components/ui";
 import PlaceForm from "@/components/PlaceForm";
 import { api } from "@/lib/api";
@@ -18,7 +19,7 @@ export default function Business() {
       <PageTitle title="My listing" sub="What people see when they browse clinics and shops."
         action={p?.status === "approved" ? <Button href={`/places/${p.id}`} variant="secondary">View public page</Button> : undefined} />
       {p && p.status !== "approved" && <div role="status" className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">{banner[p.status]}</div>}
-      {!p ? <p className="text-sm text-gray-500">Loading…</p> : <PlaceForm initial={p} onSave={async (body) => { await api("/place/me", { method: "PUT", body }); reload(); }} />}
+      {!p ? <PageSkeleton /> : <PlaceForm initial={p} onSave={async (body) => { await api("/place/me", { method: "PUT", body }); reload(); }} />}
     </>
   );
 }

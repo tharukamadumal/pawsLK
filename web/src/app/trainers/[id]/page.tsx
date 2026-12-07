@@ -1,4 +1,5 @@
 "use client";
+import { PageSkeleton } from "@/components/feedback";
 import PageLogo from "@/components/PageLogo";
 import { use } from "react";
 import ListingInfo from "@/components/ListingInfo";
@@ -13,7 +14,7 @@ export default function TrainerPage({ params }: { params: Promise<{ id: string }
   return (
     <div className="mx-auto max-w-6xl p-4">
       <div className="mb-6"><PageLogo /></div>
-      {loading && <p className="py-16 text-center text-gray-500">Loading…</p>}
+      {loading && <PageSkeleton />}
       {error && <p className="py-16 text-center text-gray-500">Trainer not found.</p>}
       {t && (
         <div className="grid gap-6 lg:grid-cols-3">

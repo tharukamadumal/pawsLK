@@ -9,28 +9,3 @@ export function Paw({ className = "", style }: { className?: string; style?: Rea
     </svg>
   );
 }
-
-/** Scattered decorative paw prints */
-export function PawTrail({ className = "" }: { className?: string }) {
-  const spots = [
-    ["6%", "12%", 34, -20], ["16%", "62%", 26, 15], ["30%", "28%", 22, -10], ["72%", "8%", 28, 20],
-    ["88%", "40%", 36, -15], ["80%", "82%", 24, 10], ["48%", "86%", 30, -25], ["58%", "50%", 18, 12],
-  ] as const;
-  return (
-    <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden>
-      {spots.map(([l, t, s, r], i) => (
-        <Paw key={i} className="absolute text-brand-500/10" style={{ left: l, top: t, width: s, height: s, transform: `rotate(${r}deg)` }} />
-      ))}
-    </div>
-  );
-}
-
-/** Round "photo" bubble with an illustrated pet */
-export function PetBubble({ emoji, bg, size = 120, className = "" }: { emoji: string; bg: string; size?: number; className?: string }) {
-  return (
-    <div className={`grid place-items-center rounded-full shadow-lg ring-4 ring-white ${className}`}
-      style={{ width: size, height: size, background: bg, fontSize: size * 0.55 }}>
-      {emoji}
-    </div>
-  );
-}

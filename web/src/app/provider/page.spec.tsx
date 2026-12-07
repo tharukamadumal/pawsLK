@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { booking, calls, fail, provider, routeFetch } from "@/test/helpers";
 import { fetchMock, setup, teardown } from "@/test/page";
+import { ToastProvider } from "@/components/Toast";
 import ProviderDashboard from "./page";
 
 beforeEach(setup); afterEach(teardown);
@@ -72,5 +73,19 @@ describe("Provider dashboard", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Confirm" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("No availability");
     expect(within(screen.getByRole("alert")).queryByText("Confirm")).toBeNull();
+  });
+});
+
+describe("Provider dashboard feedback", () => {
+  it("toasts after an action and shows a trend for upcoming arrivals", async () => {
+    const today = new Date(); const day = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+    routeFetch(fetchMock, { "/provider/me": me(), "/bookings": [booking({ id: "1", status: "requested" }), booking({ id: "2", status: "confirmed", fromDate: day, toDate: day })], "PATCH /bookings/1/confirm": {}, "PATCH /bookings/2/check-in": {}, "POST /bookings/2/payment": {} });
+    const { container } = render(<ToastProvider><ProviderDashboard /></ToastProvider>);
+    await userEvent.click(await screen.findByRole("button", { name: "Confirm" }));
+    expect(await screen.findByText("Booking confirmed")).toBeInTheDocument();
+    expect(screen.getByText("Needs your reply")).toBeInTheDocument();
+    expect(container.querySelector("svg polyline")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Check in" }));
+    expect(await screen.findByText("Pet checked in")).toBeInTheDocument();
   });
 });

@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
-import { Badge, Card, PageTitle, statusTone } from "@/components/ui";
+import { CalendarX } from "lucide-react";
+import { EmptyState } from "@/components/feedback";
+import { Badge, Button, Card, PageTitle, statusTone } from "@/components/ui";
 import { Booking, money, statusLabel } from "@/lib/data";
 import { fmtRange } from "@/lib/format";
 import { useApi } from "@/lib/useApi";
@@ -10,8 +12,8 @@ export default function Bookings() {
   return (
     <>
       <PageTitle title="Bookings" sub="Your booking history and requests." />
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      {!loading && !bookings.length && <p className="text-sm text-gray-500">No bookings yet.</p>}
+      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {!loading && !bookings.length && <EmptyState icon={<CalendarX className="h-6 w-6" aria-hidden="true" />} title="No bookings yet" hint="When you book a stay it will show up here." action={<Button href="/providers">Find care</Button>} />}
       <div className="space-y-3">
         {bookings.map((b) => (
           <Link key={b.id} href={`/owner/bookings/${b.id}`} className="block">

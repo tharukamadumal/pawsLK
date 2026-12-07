@@ -44,7 +44,7 @@ function RegisterForm() {
           <div role="tablist" aria-label="Account type" className="my-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {([["owner", "🐶 Pet owner"], ["provider", "🏡 Care provider"], ["trainer", "🎓 Pet trainer"], ["business", "🏥 Clinic / Shop"]] as const).map(([id, label]) => (
               <button key={id} type="button" role="tab" aria-selected={role === id} onClick={() => setRole(id)}
-                className={`rounded-xl border px-3 py-2 text-xs font-semibold tracking-tight transition duration-200 ease-out ${role === id ? "border-brand-500 bg-brand-50 text-brand-700 shadow-2xs ring-2 ring-brand-500/15" : "border-slate-200/90 bg-white/80 text-slate-600 hover:border-slate-300 hover:bg-slate-50"}`}>{label}</button>
+                className={`rounded-xl border px-3 py-2 text-xs font-semibold tracking-tight transition duration-200 ease-out ${role === id ? "border-brand-500 bg-brand-50 text-brand-700 shadow-2xs ring-2 ring-brand-500/15" : "border-slate-200/90 bg-surface/80 text-slate-600 hover:border-slate-300 hover:bg-slate-50"}`}>{label}</button>
             ))}
           </div>
           <form onSubmit={submit} className="space-y-3.5">

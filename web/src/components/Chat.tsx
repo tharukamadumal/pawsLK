@@ -5,7 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { Message } from "@/lib/data";
 import { fmtTime } from "@/lib/format";
 import { useApi } from "@/lib/useApi";
-import { Card, inputCls } from "./ui";
+import { Button, Card, inputCls } from "./ui";
 
 const POLL_MS = 10_000;
 
@@ -40,18 +40,18 @@ export default function Chat({ bookingId, myId }: { bookingId: string; myId: str
           const mine = m.senderId === myId;
           return (
             <div key={m.id} className={`flex ${mine ? "justify-end" : ""}`}>
-              <div className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm shadow-2xs ${mine ? "bg-brand-600 text-white ring-1 ring-inset ring-white/15" : "bg-gray-100 text-navy ring-1 ring-inset ring-slate-200/70"}`}>
-                {m.text}<span className="mt-1 block text-[10px] opacity-65">{fmtTime(m.createdAt)}</span>
+              <div className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm shadow-2xs ${mine ? "bg-brand-600 text-white" : "bg-gray-100 text-navy ring-1 ring-inset ring-slate-200/70"}`}>
+                {m.text}<span className="mt-1 block text-[11px] opacity-65">{fmtTime(m.createdAt)}</span>
               </div>
             </div>
           );
         })}
         <div ref={end} />
       </div>
-      {error && <p className="mt-2 text-sm text-rose-600">{error}</p>}
+      {error && <p role="alert" className="mt-2 text-sm text-rose-600">{error}</p>}
       <form className="mt-3 flex gap-2 border-t border-slate-100 pt-3" onSubmit={send}>
         <input value={text} onChange={(e) => setText(e.target.value)} disabled={readOnly} placeholder={readOnly ? "Guests can't send messages" : "Type a message…"} className={inputCls} />
-        <button disabled={readOnly} className="rounded-xl bg-brand-gradient px-5 text-sm font-semibold text-white shadow-sm transition hover:shadow-pop disabled:opacity-40">Send</button>
+        <Button type="submit" disabled={readOnly}>Send</Button>
       </form>
     </Card>
   );

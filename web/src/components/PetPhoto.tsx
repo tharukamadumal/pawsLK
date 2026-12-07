@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState } from "react";
 
 const u = (id: string, w = 800) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
@@ -23,8 +24,7 @@ export default function PetPhoto({ src, emoji, bg, alt, className = "", style }:
     <div className={`relative grid place-items-center overflow-hidden ${className}`} style={{ background: bg, ...style }}>
       <span className="text-6xl" aria-hidden>{emoji}</span>
       {ok && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={u(photos[src])} alt={alt} loading="lazy" onError={() => setOk(false)} className="absolute inset-0 h-full w-full object-cover" />
+        <Image src={u(photos[src])} alt={alt} fill sizes="(max-width: 768px) 50vw, 25vw" onError={() => setOk(false)} className="object-cover" />
       )}
     </div>
   );

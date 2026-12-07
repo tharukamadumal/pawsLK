@@ -26,3 +26,20 @@ describe("Providers search page", () => {
     expect(await screen.findByText(/No providers match/)).toBeInTheDocument();
   });
 });
+
+describe("Providers search page states", () => {
+  it("shows a skeleton while loading", () => {
+    fetchMock.mockImplementation(() => new Promise(() => {}));
+    render(<Search />);
+    expect(screen.getByRole("status")).toHaveTextContent("Loading providers…");
+  });
+  it("offers quick service chips and a way to clear filters when empty", async () => {
+    nav.path = "/providers";
+    nav.search = new URLSearchParams("type=Daycare");
+    routeFetch(fetchMock, { "/providers?type=Daycare": [] });
+    render(<Search />);
+    expect(screen.getByRole("link", { name: "Boarding" })).toHaveAttribute("href", "/providers?type=Boarding");
+    expect(await screen.findByText("No providers match")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Clear filters" })).toHaveAttribute("href", "/providers");
+  });
+});

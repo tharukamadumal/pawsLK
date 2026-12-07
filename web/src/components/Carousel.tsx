@@ -69,7 +69,7 @@ export default function Carousel({
             type="button"
             aria-label={`Previous ${label}`}
             onClick={() => goTo(active - 1)}
-            className="grid h-8 w-8 place-items-center rounded-full border border-slate-200/90 bg-white/90 text-xs font-bold text-navy shadow-2xs transition hover:border-brand-500/40 hover:bg-brand-50 hover:text-brand-700"
+            className="grid h-8 w-8 place-items-center rounded-full border border-slate-200/90 bg-surface/90 text-xs font-bold text-navy shadow-2xs transition hover:border-brand-500/40 hover:bg-brand-50 hover:text-brand-700"
           >
             ←
           </button>
@@ -91,7 +91,7 @@ export default function Carousel({
             type="button"
             aria-label={`Next ${label}`}
             onClick={() => goTo(active + 1)}
-            className="grid h-8 w-8 place-items-center rounded-full border border-slate-200/90 bg-white/90 text-xs font-bold text-navy shadow-2xs transition hover:border-brand-500/40 hover:bg-brand-50 hover:text-brand-700"
+            className="grid h-8 w-8 place-items-center rounded-full border border-slate-200/90 bg-surface/90 text-xs font-bold text-navy shadow-2xs transition hover:border-brand-500/40 hover:bg-brand-50 hover:text-brand-700"
           >
             →
           </button>

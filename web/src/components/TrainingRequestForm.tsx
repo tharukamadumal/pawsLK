@@ -4,10 +4,12 @@ import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { Pet, Trainer, money } from "@/lib/data";
 import { useApi } from "@/lib/useApi";
+import { useToast } from "./Toast";
 import { Button, Card, Field, inputCls } from "./ui";
 
 export default function TrainingRequestForm({ t }: { t: Trainer }) {
   const { user, readOnly } = useAuth();
+  const toast = useToast();
   const isOwner = user?.role === "owner";
   const { data: pets = [] } = useApi<Pet[]>(isOwner ? "/pets" : null);
   const [petId, setPetId] = useState("");
@@ -47,6 +49,7 @@ export default function TrainingRequestForm({ t }: { t: Trainer }) {
     try {
       await api("/training-bookings", { method: "POST", body: { trainerId: t.id, petId: petId || pets[0]?.id, programme, mode, startDate, sessions, notes: notes || undefined } });
       setSent(true);
+      toast("Training request sent");
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -76,7 +79,7 @@ export default function TrainingRequestForm({ t }: { t: Trainer }) {
         <Field label="What would you like help with?"><textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} className={inputCls} placeholder="Pulling on the lead, barking, recall…" /></Field>
         <p className="text-sm">Estimated total: <b>{money(sessions * t.pricePerSession)}</b> <span className="text-gray-500">({sessions} × {t.sessionMinutes} min, pay the trainer directly)</span></p>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-        <button disabled={!pets.length || !startDate || sessions < 1 || busy} className="w-full rounded-xl bg-brand-600 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-40">{busy ? "Sending…" : "Send request"}</button>
+        <Button type="submit" loading={busy} disabled={!pets.length || !startDate || sessions < 1} className="w-full">{busy ? "Sending…" : "Send request"}</Button>
       </form>
     </Card>
   );

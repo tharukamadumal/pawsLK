@@ -18,7 +18,8 @@ describe("Owner bookings", () => {
   it("shows an empty state", async () => {
     routeFetch(fetchMock, { "/bookings": [] });
     render(<Bookings />);
-    expect(await screen.findByText("No bookings yet.")).toBeInTheDocument();
+    expect(await screen.findByText("No bookings yet")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Find care" })).toHaveAttribute("href", "/providers");
   });
   it("shows API errors", async () => {
     routeFetch(fetchMock, { "/bookings": fail(500, "Server down") });
